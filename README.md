@@ -5,7 +5,11 @@ A job-application tracker where each user manages their own applications by stag
 - Ryan Yaacoub
 
 ## Tech stack
-Node.js, Express, express-session, bcrypt, vanilla JS, HTML5/CSS3, JSON file storage
+- **Python + Flask**: server and routing
+- **Flask sessions**: signed-cookie login sessions
+- **Werkzeug security**: password hashing
+- **JSON files**: persistence (no SQL, per course requirements)
+- **HTML5 / CSS3 / vanilla JavaScript**: front end
 
 ## Features
 - [ ] Public landing page
@@ -17,7 +21,8 @@ Node.js, Express, express-session, bcrypt, vanilla JS, HTML5/CSS3, JSON file sto
 
 ## Setup and run
 1. `git clone <url> && cd <repo>`
-2. `npm install`
-3. `cp .env.example .env` and set `SESSION_SECRET`
-4. `npm start`
-5. Open http://localhost:3000
+2. `python3 -m venv venv && source venv/bin/activate`
+3. `pip install -r requirements.txt`
+4. `cp .env.example .env` and set `SECRET_KEY`
+5. `flask --app app run`
+6. Open http://127.0.0.1:5000
