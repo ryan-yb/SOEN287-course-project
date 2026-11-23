@@ -16,6 +16,10 @@ A job-application tracker where each user manages their own applications by stag
 - [ ] Registration and login (hashed passwords)
 - [ ] Dashboard: create/read/update/delete applications
 - [ ] Drag-and-drop board by stage
+- [ ] Status history for every application
+- [ ] Follow-up detection for stale applications
+- [ ] Resume version tracking with response stats
+- [ ] Search, filter and sort with live counts
 - [ ] Per-user data isolation
 - [ ] Server-side validation
 
