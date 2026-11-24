@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - JobTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">JobTrack</a></h1>
+    <nav>
+      <a href="index.html">Log out</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <form id="add-form" class="add-form" novalidate>
+      <h2>Add an application</h2>
+
+      <div class="form-group">
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" maxlength="100" required>
+        <p class="error" id="company-error" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input type="text" id="role" name="role" maxlength="100" required>
+        <p class="error" id="role-error" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="applied-on">Date applied</label>
+        <input type="date" id="applied-on" name="applied_on" required>
+        <p class="error" id="applied-on-error" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="resume-version">Resume version</label>
+        <input type="text" id="resume-version" name="resume_version" maxlength="50">
+        <p class="error" id="resume-version-error" role="alert"></p>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" maxlength="500"></textarea>
+        <p class="error" id="notes-error" role="alert"></p>
+      </div>
+
+      <button type="submit">Add application</button>
+    </form>
+
+    <h2>Your applications</h2>
+    <div class="board">
+      <section class="column" aria-labelledby="heading-applied">
+        <h3 id="heading-applied">Applied <span class="count" id="count-applied">0</span></h3>
+        <ul class="card-list" id="list-applied" data-stage="applied"></ul>
+      </section>
+
+      <section class="column" aria-labelledby="heading-interview">
+        <h3 id="heading-interview">Interview <span class="count" id="count-interview">0</span></h3>
+        <ul class="card-list" id="list-interview" data-stage="interview"></ul>
+      </section>
+
+      <section class="column" aria-labelledby="heading-offer">
+        <h3 id="heading-offer">Offer <span class="count" id="count-offer">0</span></h3>
+        <ul class="card-list" id="list-offer" data-stage="offer"></ul>
+      </section>
+
+      <section class="column" aria-labelledby="heading-rejected">
+        <h3 id="heading-rejected">Rejected <span class="count" id="count-rejected">0</span></h3>
+        <ul class="card-list" id="list-rejected" data-stage="rejected"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
