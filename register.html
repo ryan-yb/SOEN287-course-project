@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - JobTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">JobTrack</a></h1>
+    <nav>
+      <a href="login.html">Log in</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Create your account</h2>
+    <form id="register-form" action="/register" method="post" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <p class="error" id="email-error" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+        <p class="error" id="password-error" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm password</label>
+        <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required>
+        <p class="error" id="confirm-error" role="alert"></p>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+</body>
+</html>
