@@ -1,0 +1,86 @@
+main.wide {
+  max-width: 72rem;
+}
+
+/* ---- Add-application form ---- */
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.add-form h2 {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.add-form .full-width,
+.add-form button {
+  grid-column: 1 / -1;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+/* ---- Board ---- */
+.board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .board {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.column {
+  background: #f1f4f8;
+  border-radius: 6px;
+  padding: 0.75rem;
+  min-height: 8rem;
+}
+
+.column h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.count {
+  font-size: 0.9rem;
+  background: #1f3a5f;
+  color: white;
+  border-radius: 999px;
+  padding: 0 0.6rem;
+}
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 3rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+}
