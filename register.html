@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register - JobTrack</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/validate.js" defer></script>
 </head>
 <body>
   <header>
@@ -31,7 +32,7 @@
       <div class="form-group">
         <label for="confirm-password">Confirm password</label>
         <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required>
-        <p class="error" id="confirm-error" role="alert"></p>
+        <p class="error" id="confirm-password-error" role="alert"></p>
       </div>
 
       <button type="submit">Register</button>
