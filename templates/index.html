@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JobTrack</title>
+  <title>JobTrack - Track every job application in one place</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
   <header>
@@ -18,9 +19,37 @@
       {% endif %}
     </nav>
   </header>
-  <main>
-    <h2>Track every job application in one place</h2>
-    <p>Organise your applications by stage and never lose track of a follow-up.</p>
+
+  <main class="landing">
+    <section class="hero">
+      <h2>Track every job application in one place</h2>
+      <p>See all your applications on one board, from the day you applied to the day you get an answer.</p>
+      {% if session.get('user_id') %}
+        <a class="btn" href="/dashboard">Go to your dashboard</a>
+      {% else %}
+        <a class="btn" href="/register">Get started</a>
+        <a class="btn btn-outline" href="/login">Log in</a>
+      {% endif %}
+    </section>
+
+    <ul class="features">
+      <li>
+        <h3>Four stages</h3>
+        <p>Applied, Interview, Offer and Rejected, with a live count on each.</p>
+      </li>
+      <li>
+        <h3>Drag and drop</h3>
+        <p>Move a card to the next stage and it is saved straight away.</p>
+      </li>
+      <li>
+        <h3>Search and sort</h3>
+        <p>Find any application by company, role or notes, and filter by stage.</p>
+      </li>
+    </ul>
   </main>
+
+  <footer class="site-footer">
+    <p>SOEN 287 course project, Concordia University</p>
+  </footer>
 </body>
 </html>
