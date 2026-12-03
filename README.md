@@ -22,6 +22,7 @@ A job-application tracker where each user manages their own applications by stag
 - [ ] Search, filter and sort with live counts
 - [ ] Per-user data isolation
 - [ ] Server-side validation
+- [ ] Search, filter and sort applications with live counts
 
 ## Setup and run
 1. `git clone <url> && cd <repo>`
