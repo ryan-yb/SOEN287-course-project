@@ -1,6 +1,7 @@
 "use strict";
 
-// Depends on validate.js (loaded first) for showError() and attachValidation().
+// Depends on validate.js (showError, attachValidation) and filters.js (applyFilters,
+// updateSummary, resetFilters, onFiltersChange), both loaded before this file.
 
 const STAGES = ["applied", "interview", "offer", "rejected"];
 
@@ -52,6 +53,7 @@ async function loadApplications() {
 async function createApplication(values) {
   const created = await api("POST", "/api/applications", values);
   applications.push(created);
+  resetFilters(); // so the new card is not hidden by an active search or filter
   render();
 }
 
@@ -123,12 +125,14 @@ function buildCard(app) {
 }
 
 function render() {
+  const visible = applyFilters(applications); // search + stage filter + sort (filters.js)
   STAGES.forEach((stage) => {
     const list = document.getElementById("list-" + stage);
-    const items = applications.filter((a) => a.stage === stage);
+    const items = visible.filter((a) => a.stage === stage);
     list.replaceChildren(...items.map(buildCard));
     document.getElementById("count-" + stage).textContent = items.length;
   });
+  updateSummary(visible.length, applications.length);
 }
 
 // ---------- Add-form validation ----------
@@ -229,4 +233,5 @@ document.querySelectorAll(".column").forEach((column) => {
   });
 });
 
+onFiltersChange(render); // redraw whenever a search, filter or sort control changes
 loadApplications();
