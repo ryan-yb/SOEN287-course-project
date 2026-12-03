@@ -11,9 +11,9 @@
 </head>
 <body>
   <header>
-    <h1><a href="index.html">JobTrack</a></h1>
+    <h1><a href="/">JobTrack</a></h1>
     <nav>
-      <a href="index.html">Log out</a>
+      <form action="/logout" method="post"><button type="submit" class="link-button">Log out</button></form>
     </nav>
   </header>
 
@@ -55,6 +55,7 @@
     </form>
 
     <h2>Your applications</h2>
+    <p class="error" id="board-error" role="alert"></p>
     <div class="board">
       <section class="column" aria-labelledby="heading-applied">
         <h3 id="heading-applied">Applied <span class="count" id="count-applied">0</span></h3>

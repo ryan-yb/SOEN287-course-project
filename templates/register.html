@@ -9,17 +9,18 @@
 </head>
 <body>
   <header>
-    <h1><a href="index.html">JobTrack</a></h1>
+    <h1><a href="/">JobTrack</a></h1>
     <nav>
-      <a href="login.html">Log in</a>
+      <a href="/login">Log in</a>
     </nav>
   </header>
   <main>
     <h2>Create your account</h2>
+    <p class="error" id="register-error" role="alert">{{ error }}</p>
     <form id="register-form" action="/register" method="post" novalidate>
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
+        <input type="email" id="email" name="email" value="{{ email }}" autocomplete="email" required>
         <p class="error" id="email-error" role="alert"></p>
       </div>
 
@@ -37,7 +38,7 @@
 
       <button type="submit">Register</button>
     </form>
-    <p>Already have an account? <a href="login.html">Log in</a></p>
+    <p>Already have an account? <a href="/login">Log in</a></p>
   </main>
 </body>
 </html>
