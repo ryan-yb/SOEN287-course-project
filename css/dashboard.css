@@ -84,3 +84,34 @@ textarea {
   border-radius: 6px;
   padding: 0.6rem 0.75rem;
 }
+
+.card {
+  cursor: grab;
+  overflow-wrap: anywhere;
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+.card .meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.card .notes {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.column.drag-over {
+  outline: 2px dashed #1f3a5f;
+  background: #e3e9f2;
+}
+
+.delete {
+  background: #b00020;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
