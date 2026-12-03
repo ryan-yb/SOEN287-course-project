@@ -115,3 +115,29 @@ textarea {
   font-size: 0.85rem;
   margin-top: 0.5rem;
 }
+/* ---- Search, filter and sort ---- */
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0 1rem;
+  align-items: end;
+}
+
+select {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: white;
+}
+
+.toolbar button {
+  justify-self: start;
+  margin-bottom: 1rem;
+}
+
+.summary {
+  margin: 0 0 1rem;
+  color: #555;
+}
