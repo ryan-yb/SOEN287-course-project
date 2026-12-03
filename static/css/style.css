@@ -36,3 +36,19 @@ main {
   margin: 2rem auto;
   padding: 0 1rem;
 }
+
+header form {
+  display: inline;
+  margin: 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: white;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}

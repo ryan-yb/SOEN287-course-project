@@ -16,3 +16,5 @@ data/*.json
 .classpath
 .settings/
 .metadata/
+
+data/*.tmp
