@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <script src="js/validate.js" defer></script>
+  <script src="js/filters.js" defer></script>
   <script src="js/board.js" defer></script>
 </head>
 <body>
@@ -56,6 +57,36 @@
 
     <h2>Your applications</h2>
     <p class="error" id="board-error" role="alert"></p>
+
+    <div class="toolbar" role="search">
+      <div class="form-group">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Company, role, resume, notes" maxlength="100">
+      </div>
+
+      <div class="form-group">
+        <label for="filter-stage">Stage</label>
+        <select id="filter-stage">
+          <option value="all">All stages</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="newest">Date applied (newest first)</option>
+          <option value="oldest">Date applied (oldest first)</option>
+          <option value="company">Company (A to Z)</option>
+        </select>
+      </div>
+
+      <button type="button" id="clear-filters">Clear</button>
+    </div>
+    <p class="summary" id="result-summary" aria-live="polite"></p>
     <div class="board">
       <section class="column" aria-labelledby="heading-applied">
         <h3 id="heading-applied">Applied <span class="count" id="count-applied">0</span></h3>
