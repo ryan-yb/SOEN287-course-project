@@ -4,38 +4,84 @@
 
 const STAGES = ["applied", "interview", "offer", "rejected"];
 
-// Temporary in-memory storage. The server and JSON files replace this later.
+// The browser's copy of the user's applications. The server holds the real data.
 let applications = [];
-let nextId = 1;
 
-// ---------- Data ----------
+// ---------- Talking to the server ----------
 
-function createApplication(values) {
-  return {
-    id: "a" + nextId++,
-    company: values.company,
-    role: values.role,
-    stage: "applied",
-    appliedOn: values.appliedOn,
-    resumeVersion: values.resumeVersion,
-    notes: values.notes,
-    history: [{ from: null, to: "applied", at: new Date().toISOString() }],
-  };
+// Send a request to the server and return its JSON reply.
+async function api(method, url, body) {
+  const options = { method, headers: {} };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(url, options);
+
+  if (response.status === 401) {          // session expired or not logged in
+    window.location.href = "/login";
+    throw new Error("Please log in again.");
+  }
+  if (response.status === 204) return null; // success with no body (delete)
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (err) {
+    // The reply was not JSON; fall through to the generic message below.
+  }
+  if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
 }
 
-function moveApplication(id, newStage) {
+function showBoardError(message) {
+  document.getElementById("board-error").textContent = message;
+}
+
+// ---------- Data actions (each changes the server, then the page) ----------
+
+async function loadApplications() {
+  try {
+    applications = await api("GET", "/api/applications");
+    render();
+  } catch (err) {
+    showBoardError(err.message);
+  }
+}
+
+async function createApplication(values) {
+  const created = await api("POST", "/api/applications", values);
+  applications.push(created);
+  render();
+}
+
+async function moveApplication(id, newStage) {
   // id and stage can come from a drop event, so never trust them blindly.
   if (!STAGES.includes(newStage)) return;
   const app = applications.find((a) => a.id === id);
   if (!app || app.stage === newStage) return;
-  app.history.push({ from: app.stage, to: newStage, at: new Date().toISOString() });
-  app.stage = newStage;
-  render();
+
+  showBoardError("");
+  try {
+    const updated = await api("PATCH", "/api/applications/" + encodeURIComponent(id), {
+      stage: newStage,
+    });
+    Object.assign(app, updated); // take the server's version, including the new history
+    render();
+  } catch (err) {
+    showBoardError(err.message);
+  }
 }
 
-function deleteApplication(id) {
-  applications = applications.filter((a) => a.id !== id);
-  render();
+async function deleteApplication(id) {
+  showBoardError("");
+  try {
+    await api("DELETE", "/api/applications/" + encodeURIComponent(id));
+    applications = applications.filter((a) => a.id !== id);
+    render();
+  } catch (err) {
+    showBoardError(err.message);
+  }
 }
 
 // ---------- Rendering ----------
@@ -129,8 +175,8 @@ if (addForm) {
     { input: notes, run: attachValidation(notes, () => checkText(notes, "Notes", 500, false)) },
   ];
 
-  addForm.addEventListener("submit", (event) => {
-    event.preventDefault(); // no server yet: handle the submit here
+  addForm.addEventListener("submit", async (event) => {
+    event.preventDefault(); // we send the data with fetch, not a normal form post
 
     let firstInvalid = null;
     fields.forEach(({ input, run }) => {
@@ -141,17 +187,22 @@ if (addForm) {
       return;
     }
 
-    applications.push(createApplication({
-      company: company.value.trim(),
-      role: role.value.trim(),
-      appliedOn: appliedOn.value,
-      resumeVersion: resumeVersion.value.trim(),
-      notes: notes.value.trim(),
-    }));
+    showBoardError("");
+    try {
+      await createApplication({
+        company: company.value.trim(),
+        role: role.value.trim(),
+        appliedOn: appliedOn.value,
+        resumeVersion: resumeVersion.value.trim(),
+        notes: notes.value.trim(),
+      });
+    } catch (err) {
+      showBoardError(err.message); // the server rejected it: keep what the user typed
+      return;
+    }
 
     addForm.reset();
     fields.forEach(({ input }) => showError(input, ""));
-    render();
     company.focus();
   });
 }
@@ -178,4 +229,4 @@ document.querySelectorAll(".column").forEach((column) => {
   });
 });
 
-render();
+loadApplications();
